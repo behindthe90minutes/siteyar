@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2d">
+  <meta name="description" content="ثبت سفارش طراحی سایت، ساخت ربات و خدمات دیجیتال در سایت‌یار">
+  <title>سایت‌یار | طراحی سایت و ساخت ربات</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233a;
+      --muted: #748198;
+      --navy: #101a2d;
+      --navy-2: #172640;
+      --teal: #17b890;
+      --teal-dark: #099b77;
+      --teal-soft: #e7fbf5;
+      --line: #e7ecf2;
+      --surface: #ffffff;
+      --canvas: #f5f7fb;
+      --shadow: 0 16px 42px rgba(20, 37, 64, .08);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+    .topbar {
+      background: var(--navy);
+      color: #dce7f5;
+      font-size: 12px;
+      padding: 8px 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+    .topbar a { color: #8fe6d0; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.92);
+      border-bottom: 1px solid rgba(231,236,242,.85);
+      backdrop-filter: blur(14px);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 21px; letter-spacing: -.5px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
+      color: #fff; background: linear-gradient(145deg, #1bc69d, #087e72);
+      box-shadow: 0 7px 18px rgba(23,184,144,.25); font-size: 20px;
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: 0; margin-top: -3px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: #56647a; font-size: 13px; }
+    .nav-links a:hover { color: var(--teal-dark); }
+    .nav-cta { background: var(--navy); color: white; border: 0; border-radius: 12px; padding: 11px 17px; font-weight: 700; font-size: 12px; }
+    .hero { padding: 52px 0 38px; }
+    .hero-panel {
+      overflow: hidden; position: relative; border-radius: 30px; padding: 48px;
+      background: radial-gradient(circle at 12% 18%, rgba(35,205,165,.23), transparent 29%),
+                  linear-gradient(120deg, #101a2d 0%, #172943 65%, #163b46 100%);
+      color: white; box-shadow: var(--shadow);
+    }
+    .hero-panel:after {
+      content: "</>"; position: absolute; left: 7%; bottom: -34px; font-size: 170px; font-weight: 900;
+      color: rgba(255,255,255,.045); letter-spacing: -20px; pointer-events: none;
+    }
+    .hero-content { max-width: 650px; position: relative; z-index: 1; }
+    .eyebrow { color: #8ce8d1; font-size: 12px; font-weight: 700; display: inline-flex; gap: 8px; align-items: center; }
+    .eyebrow:before { content: ""; width: 22px; height: 2px; background: var(--teal); }
+    h1 { font-size: clamp(29px, 4vw, 46px); line-height: 1.45; margin: 12px 0 10px; letter-spacing: -.9px; }
+    .hero p { color: #c1ccdc; max-width: 590px; font-size: 14px; margin: 0 0 24px; }
+    .hero-actions { display: flex; gap: 11px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 13px; padding: 12px 19px; font-weight: 800; font-size: 13px; transition: .2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-primary { background: var(--teal); color: #062b24; box-shadow: 0 8px 20px rgba(23,184,144,.2); }
+    .btn-primary:hover { background: #35d4ad; transform: translateY(-1px); }
+    .btn-ghost { background: rgba(255,255,255,.1); color: white; border: 1px solid rgba(255,255,255,.18); }
+    .btn-dark { background: var(--navy); color: white; }
+    .btn-outline { background: white; border: 1px solid var(--line); color: var(--ink); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin: 20px 0 48px; }
+    .feature { background: white; padding: 17px 19px; border: 1px solid var(--line); border-radius: 17px; display: flex; gap: 12px; align-items: center; }
+    .feature-icon { width: 39px; height: 39px; border-radius: 12px; background: var(--teal-soft); color: var(--teal-dark); display: grid; place-items: center; font-size: 18px; flex: 0 0 auto; }
+    .feature strong { display: block; font-size: 12px; }
+    .feature span { display: block; color: var(--muted); font-size: 10px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 21px; }
+    .section-kicker { color: var(--teal-dark); font-size: 11px; font-weight: 800; }
+    h2 { font-size: 25px; margin: 3px 0 0; letter-spacing: -.5px; }
+    .section-desc { color: var(--muted); font-size: 12px; margin: 5px 0 0; }
+    .catalog { padding-bottom: 24px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .filter {
+      border: 1px solid var(--line); color: #657187; background: white; border-radius: 30px;
+      padding: 8px 15px; font-size: 11px; font-weight: 700;
+    }
+    .filter.active { background: var(--navy); border-color: var(--navy); color: white; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+    .product-card {
+      position: relative; min-height: 202px; background: white; border: 1px solid var(--line); border-radius: 19px;
+      padding: 17px; text-align: right; display: flex; flex-direction: column; justify-content: space-between;
+      transition: .2s ease; box-shadow: 0 4px 14px rgba(20,37,64,.025);
+    }
+    .product-card:hover { transform: translateY(-3px); border-color: #b6e9dc; box-shadow: 0 12px 26px rgba(20,37,64,.07); }
+    .product-card.selected { border: 2px solid var(--teal); background: linear-gradient(160deg, #fff, #f1fcf8); padding: 16px; }
+    .product-top { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .product-icon { width: 47px; height: 47px; display: grid; place-items: center; border-radius: 15px; background: #eef3fa; font-size: 23px; }
+    .selected .product-icon { background: var(--teal-soft); }
+    .check { width: 23px; height: 23px; border: 1.5px solid #d5dce6; color: transparent; border-radius: 50%; display: grid; place-items: center; font-size: 13px; }
+    .selected .check { background: var(--teal); border-color: var(--teal); color: white; }
+    .product-name { font-size: 13px; font-weight: 800; margin: 15px 0 3px; }
+    .product-category { color: #8994a6; font-size: 10px; }
+    .product-bottom { display: flex; align-items: end; justify-content: space-between; gap: 8px; margin-top: 13px; }
+    .price { color: var(--teal-dark); font-size: 12px; font-weight: 900; white-space: nowrap; }
+    .unit { font-size: 9px; color: var(--muted); font-weight: 500; }
+    .choose-label { font-size: 10px; color: #8390a3; }
+    .selection-box { background: white; border: 1px solid var(--line); border-radius: 20px; padding: 19px; margin-top: 20px; }
+    .selection-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .selection-head strong { font-size: 14px; }
+    .count { color: var(--teal-dark); background: var(--teal-soft); padding: 5px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
+    .selected-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 13px 0 16px; min-height: 26px; }
+    .selected-chip { background: #f2f5f9; color: #59677d; padding: 5px 10px; border-radius: 8px; font-size: 10px; }
+    .empty-note { color: #9aa4b3; font-size: 11px; }
+    .selection-actions { display: flex; justify-content: space-between; gap: 12px; align-items: center; border-top: 1px solid var(--line); padding-top: 15px; }
+    .total-label { color: var(--muted); font-size: 10px; }
+    .total-price { font-size: 17px; font-weight: 900; color: var(--ink); }
+    .checkout { display: none; margin: 25px 0 48px; background: white; border: 1px solid var(--line); border-radius: 22px; padding: 25px; box-shadow: var(--shadow); }
+    .checkout.show { display: block; animation: appear .25s ease; }
+    @keyframes appear { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+    .checkout-title { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+    .checkout-title h3 { margin:0; font-size:18px; }
+    .step-tag { color:var(--teal-dark); background:var(--teal-soft); padding:5px 10px; border-radius:20px; font-size:10px; font-weight:800; }
+    .form-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .field label { display:block; font-size:11px; font-weight:700; margin-bottom:7px; }
+    .field input { width:100%; border:1px solid #dfe5ed; border-radius:11px; padding:12px 13px; color:var(--ink); background:#fff; outline:none; font-size:12px; }
+    .field input:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(23,184,144,.1); }
+    .terms { display:flex; align-items:flex-start; gap:9px; margin:18px 0; color:#68768a; font-size:11px; }
+    .terms input { accent-color:var(--teal-dark); margin-top:4px; }
+    .form-actions { display:flex; gap:10px; flex-wrap:wrap; }
+    .notice { margin-top:14px; color:#8994a5; font-size:10px; }
+    .result { display:none; text-align:center; padding:12px 0 2px; }
+    .result.show { display:block; }
+    .result-mark { margin:auto; width:58px; height:58px; border-radius:50%; display:grid; place-items:center; background:var(--teal-soft); color:var(--teal-dark); font-size:27px; }
+    .result h3 { margin:12px 0 3px; font-size:21px; }
+    .result p { color:var(--muted); font-size:12px; margin:0 0 20px; }
+    .result-card { max-width:520px; margin:0 auto 17px; text-align:right; background:#f7f9fc; border:1px solid var(--line); border-radius:16px; padding:17px; }
+    .result-row { display:flex; justify-content:space-between; gap:12px; margin:6px 0; font-size:11px; }
+    .result-row span:first-child { color:var(--muted); }
+    .order-code { margin:15px 0; padding:15px; border:1px dashed #8bdcc8; background:#effbf7; border-radius:13px; text-align:center; }
+    .order-code small { display:block; color:#5f857b; font-size:10px; }
+    .order-code strong { display:block; color:#087d62; letter-spacing:4px; font-size:27px; direction:ltr; }
+    .result-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; }
+    .foot { background:var(--navy); color:#d5deeb; margin-top:45px; padding:35px 0 22px; }
+    .foot-inner { display:flex; justify-content:space-between; align-items:center; gap:25px; }
+    .foot p { margin:5px 0 0; font-size:11px; color:#9eacc0; }
+    .foot a { color:#8ee4cf; font-size:12px; }
+    .copyright { border-top:1px solid rgba(255,255,255,.1); margin-top:25px; padding-top:15px; font-size:10px; color:#8493aa; }
+    .toast { position:fixed; z-index:50; bottom:22px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; background:#12233a; color:white; padding:11px 17px; border-radius:12px; box-shadow:var(--shadow); font-size:11px; transition:.25s; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @media (max-width: 900px) { .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } .hero-panel {padding:38px;} }
+    @media (max-width: 650px) {
+      .container { width:min(100% - 24px, 540px); }
+      .topbar-inner { justify-content:center; }
+      .topbar-inner span:last-child, .nav-links { display:none; }
+      .nav { min-height:66px; }
+      .nav-cta { padding:9px 12px; }
+      .hero { padding:23px 0 22px; }
+      .hero-panel { padding:29px 22px; border-radius:23px; }
+      .hero-panel:after { font-size:110px; left:2%; }
+      h1 { font-size:29px; }
+      .hero p { font-size:12px; }
+      .features { grid-template-columns:1fr; gap:8px; margin:13px 0 35px; }
+      .feature { padding:11px 13px; }
+      .section-head { display:block; }
+      h2 { font-size:22px; }
+      .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+      .product-card { min-height:184px; padding:13px; border-radius:16px; }
+      .product-card.selected { padding:12px; }
+      .product-name { font-size:12px; }
+      .product-icon { width:42px; height:42px; }
+      .selection-box { padding:14px; }
+      .selection-actions { align-items:stretch; flex-direction:column; }
+      .selection-actions .btn { width:100%; }
+      .form-grid { grid-template-columns:1fr; }
+      .checkout { padding:17px; margin-bottom:35px; }
+      .foot-inner { align-items:flex-start; flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>ارائه خدمات طراحی سایت و برنامه‌نویسی ربات</span>
+      <span>پاسخ‌گویی و ثبت سفارش از طریق <a href="https://t.me/SiteYar_WebBot" target="_blank" rel="noopener">ربات سایت‌یار</a></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="سایت‌یار، صفحه اصلی">
+        <span class="brand-mark">S</span>
+        <span>سایت‌یار<small>راهکارهای هوشمند دیجیتال</small></span>
+      </a>
+      <nav class="nav-links" aria-label="منوی اصلی">
+        <a href="#services">خدمات</a><a href="#how">مراحل سفارش</a><a href="#contact">ارتباط با ما</a>
+      </nav>
+      <a class="nav-cta" href="#services">مشاهده تعرفه‌ها</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="container hero">
+      <div class="hero-panel">
+        <div class="hero-content">
+          <span class="eyebrow">خدمات دیجیتال، ساده و حرفه‌ای</span>
+          <h1>ایده‌تان را به یک<br>تجربه دیجیتال تبدیل کنید</h1>
+          <p>از طراحی وب‌سایت و فروشگاه اینترنتی تا ساخت ربات‌های تلگرامی و خدمات تخصصی؛ سرویس موردنظرتان را انتخاب کنید و سفارش خود را آنلاین ثبت کنید.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">شروع ثبت سفارش <span>←</span></a>
+            <a class="btn btn-ghost" href="https://t.me/SiteYar_WebBot" target="_blank" rel="noopener">ارتباط با پشتیبانی</a>
+          </div>
+        </div>
+      </div>
+      <div class="features" id="how">
+        <div class="feature"><span class="feature-icon">▦</span><div><strong>انتخاب آسان خدمات</strong><span>امکان انتخاب چند محصول در یک سفارش</span></div></div>
+        <div class="feature"><span class="feature-icon">◇</span><div><strong>تعرفه شفاف</strong><span>مشاهده قیمت پایه پیش از ثبت سفارش</span></div></div>
+        <div class="feature"><span class="feature-icon">✓</span><div><strong>بررسی توسط مدیر</strong><span>ثبت سفارش و پیگیری از طریق ربات</span></div></div>
+      </div>
+    </section>
+
+    <section class="container catalog" id="services">
+      <div class="section-head">
+        <div><span class="section-kicker">فهرست خدمات</span><h2>چه خدمتی نیاز دارید؟</h2><p class="section-desc">کارت‌ها را انتخاب کنید؛ امکان انتخاب هم‌زمان چند خدمت وجود دارد.</p></div>
+      </div>
+      <div class="filters" id="filters" aria-label="دسته‌بندی خدمات">
+        <button class="filter active" data-filter="all">همه خدمات</button>
+        <button class="filter" data-filter="site">طراحی سایت</button>
+        <button class="filter" data-filter="bot">ساخت ربات</button>
+        <button class="filter" data-filter="extra">خدمات جانبی</button>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+      <div class="selection-box">
+        <div class="selection-head"><strong>سبد خدمات انتخاب‌شده</strong><span class="count" id="selectedCount">۰ خدمت</span></div>
+        <div class="selected-list" id="selectedList"><span class="empty-note">هنوز خدمتی انتخاب نکرده‌اید.</span></div>
+        <div class="selection-actions">
+          <div><div class="total-label">جمع قیمت پایه خدمات</div><div class="total-price" id="totalPrice">۰ تومان</div></div>
+          <button class="btn btn-primary" id="checkoutBtn" disabled>ثبت سفارش خدمات انتخاب‌شده <span>←</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container checkout" id="checkout" aria-live="polite">
+      <div id="formPanel">
+        <div class="checkout-title"><h3>تکمیل اطلاعات سفارش</h3><span class="step-tag">مرحله پایانی</span></div>
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="field"><label for="firstName">نام</label><input id="firstName" name="firstName" autocomplete="given-name" maxlength="50" placeholder="نام شما" required></div>
+            <div class="field"><label for="lastName">نام خانوادگی</label><input id="lastName" name="lastName" autocomplete="family-name" maxlength="70" placeholder="نام خانوادگی شما" required></div>
+            <div class="field"><label for="phone">شماره تماس</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="مثلاً 09123456789" required></div>
+          </div>
+          <label class="terms"><input type="checkbox" id="acceptTerms" required><span>قوانین ثبت سفارش را می‌پذیرم. می‌دانم که قیمت‌ها پایه هستند و مبلغ و زمان نهایی پس از بررسی جزئیات پروژه اعلام می‌شود.</span></label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">تأیید اطلاعات و دریافت کد سفارش</button>
+            <button type="button" class="btn btn-outline" id="backBtn">بازگشت به انتخاب خدمات</button>
+          </div>
+          <p class="notice">اطلاعات این فرم تنها برای ثبت سفارش استفاده می‌شود. در نسخه نمایشی، اطلاعات به سرور ارسال نمی‌شوند.</p>
+        </form>
+      </div>
+      <div class="result" id="resultPanel">
+        <div class="result-mark">✓</div>
+        <h3 id="resultTitle">درخواست شما ثبت شد</h3>
+        <p id="resultMessage">کد پیگیری سفارش آماده است.</p>
+        <div class="result-card" id="resultDetails"></div>
+        <div class="order-code"><small>کد تکمیل سفارش</small><strong id="orderCode">-----</strong></div>
+        <div class="result-actions">
+          <button class="btn btn-outline" id="copyCodeBtn">کپی کد سفارش</button>
+          <a class="btn btn-primary" id="telegramBtn" href="https://t.me/SiteYar_WebBot" target="_blank" rel="noopener">ورود به ربات تلگرام ←</a>
+        </div>
+        <p class="notice" id="resultNotice">در ربات Start را بزنید، گزینه «تکمیل سفارش» را انتخاب کنید و کد را وارد کنید.</p>
+        <button class="btn btn-outline" id="newOrderBtn">ثبت سفارش جدید</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="container">
+      <div class="foot-inner">
+        <div><div class="brand"><span class="brand-mark">S</span><span style="color:#fff">سایت‌یار<small style="color:#aab8ca">راهکارهای هوشمند دیجیتال</small></span></div><p>طراحی سایت، ساخت ربات و خدمات دیجیتال</p></div>
+        <div><div style="font-size:11px;color:#9eacc0;margin-bottom:6px">ثبت سفارش و پشتیبانی</div><a href="https://t.me/SiteYar_WebBot" target="_blank" rel="noopener">@SiteYar_WebBot</a></div>
+      </div>
+      <div class="copyright">© <span id="year"></span> تمامی حقوق برای سایت‌یار محفوظ است.</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // برای نسخه واقعی، آدرس API بک‌اند خود را اینجا قرار دهید.
+    // سرور باید سفارش را ذخیره کند و کد یکتای غیرقابل‌تکرار برگرداند.
+    const API_ENDPOINT = ""; // نمونه: "https://your-domain.com/api/orders"
+    const BOT_USERNAME = "SiteYar_WebBot";
+
+    const products = [
+      {id:"personal", name:"طراحی سایت شخصی", category:"طراحی سایت", group:"site", price:4500000, icon:"👤"},
+      {id:"company", name:"طراحی سایت شرکتی", category:"طراحی سایت", group:"site", price:7000000, icon:"🏢"},
+      {id:"shopsite", name:"طراحی سایت فروشگاهی", category:"طراحی سایت", group:"site", price:10000000, icon:"🛍️"},
+      {id:"news", name:"طراحی سایت خبری", category:"طراحی سایت", group:"site", price:8000000, icon:"📰"},
+      {id:"landing", name:"طراحی لندینگ پیج", category:"طراحی سایت", group:"site", price:2500000, icon:"🧩"},
+      {id:"button", name:"ربات دکمه‌ای تلگرام", category:"ساخت ربات", group:"bot", price:2000000, icon:"🤖"},
+      {id:"group", name:"ربات مدیریت گروه", category:"ساخت ربات", group:"bot", price:3000000, icon:"👥"},
+      {id:"order", name:"ربات ثبت سفارش", category:"ساخت ربات", group:"bot", price:4000000, icon:"📋"},
+      {id:"storebot", name:"ربات فروشگاهی", category:"ساخت ربات", group:"bot", price:6000000, icon:"🏬"},
+      {id:"support", name:"ربات پشتیبانی مشتریان", category:"ساخت ربات", group:"bot", price:4500000, icon:"🎧"},
+      {id:"ai", name:"ربات هوش مصنوعی", category:"ساخت ربات", group:"bot", price:7000000, icon:"🧠"},
+      {id:"logo", name:"طراحی لوگو", category:"خدمات جانبی", group:"extra", price:700000, icon:"🎨"},
+      {id:"seo", name:"سئو اولیه سایت", category:"خدمات جانبی", group:"extra", price:1500000, icon:"📈"},
+      {id:"gateway", name:"اتصال درگاه پرداخت", category:"خدمات جانبی", group:"extra", price:800000, icon:"💳"}
+    ];
+
+    const selected = new Set();
+    let activeFilter = "all";
+    let currentCode = "";
+    const $ = (id) => document.getElementById(id);
+    const formatMoney = (value) => new Intl.NumberFormat("fa-IR").format(value) + " تومان";
+    const formatNumber = (value) => new Intl.NumberFormat("fa-IR").format(value);
+
+    function renderProducts() {
+      const grid = $("productGrid");
+      const visible = products.filter(p => activeFilter === "all" || p.group === activeFilter);
+      grid.innerHTML = visible.map(p => {
+        const isSelected = selected.has(p.id);
+        return `
+          <button type="button" class="product-card ${isSelected ? "selected" : ""}" data-id="${p.id}" aria-pressed="${isSelected}" aria-label="${p.name}، ${isSelected ? "انتخاب شده" : "انتخاب محصول"}">
+            <div>
+              <div class="product-top"><span class="product-icon" aria-hidden="true">${p.icon}</span><span class="check" aria-hidden="true">✓</span></div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-category">${p.category}</div>
+            </div>
+            <div class="product-bottom"><span class="price">${formatNumber(p.price)} <span class="unit">تومان</span></span><span class="choose-label">${isSelected ? "انتخاب شد" : "انتخاب"}</span></div>
+          </button>`;
+      }).join("");
+      grid.querySelectorAll("[data-id]").forEach(card => {
+        card.addEventListener("click", () => toggleProduct(card.dataset.id));
+      });
+    }
+
+    function toggleProduct(id) {
+      if (selected.has(id)) selected.delete(id); else selected.add(id);
+      renderProducts();
+      renderSelection();
+    }
+
+    function renderSelection() {
+      const chosen = products.filter(p => selected.has(p.id));
+      const total = chosen.reduce((sum, p) => sum + p.price, 0);
+      $("selectedCount").textContent = formatNumber(chosen.length) + " خدمت";
+      $("totalPrice").textContent = formatMoney(total);
+      $("selectedList").innerHTML = chosen.length
+        ? chosen.map(p => `<span class="selected-chip">${p.name}</span>`).join("")
+        : '<span class="empty-note">هنوز خدمتی انتخاب نکرده‌اید.</span>';
+      $("checkoutBtn").disabled = chosen.length === 0;
+    }
+
+    function showToast(message) {
+      const toast = $("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function normalizePhone(value) {
+      const persian = "۰۱۲۳۴۵۶۷۸۹";
+      const arabic = "٠١٢٣٤٥٦٧٨٩";
+      return value.replace(/[۰-۹]/g, d => String(persian.indexOf(d)))
+                  .replace(/[٠-٩]/g, d => String(arabic.indexOf(d)))
+                  .replace(/[\s-]/g, "");
+    }
+
+    // فقط برای دموی محلی؛ کد سفارش واقعی باید در سرور تولید و یکتا شود.
+    function makeDemoCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = new Uint8Array(5);
+      if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+      else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      return "SY" + Array.from(bytes, b => chars[b % chars.length]).join("").slice(0, 3);
+    }
+
+    function showCheckout() {
+      if (!selected.size) return;
+      $("checkout").classList.add("show");
+      $("formPanel").style.display = "block";
+      $("resultPanel").classList.remove("show");
+      $("checkout").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    async function submitOrder(event) {
+      event.preventDefault();
+      const firstName = $("firstName").value.trim();
+      const lastName = $("lastName").value.trim();
+      const phone = normalizePhone($("phone").value.trim());
+      const phoneDigits = phone.replace(/\D/g, "");
+      if (!firstName || !lastName) return showToast("لطفاً نام و نام خانوادگی را وارد کنید.");
+      if (phoneDigits.length < 10 || phoneDigits.length > 15) return showToast("شماره تماس معتبر وارد کنید.");
+      if (!$("acceptTerms").checked) return showToast("برای ادامه باید قوانین را بپذیرید.");
+
+      const chosen = products.filter(p => selected.has(p.id));
+      if (!chosen.length) return showToast("حداقل یک خدمت انتخاب کنید.");
+      const payload = {
+        customer: { firstName, lastName, phone },
+        items: chosen.map(p => ({ id:p.id, name:p.name, price:p.price })),
+        total: chosen.reduce((sum,p) => sum + p.price, 0),
+        acceptedTerms: true
+      };
+      const submitBtn = $("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "در حال ثبت سفارش...";
+
+      try {
+        let responseData;
+        if (API_ENDPOINT) {
+          const response = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error("ثبت سفارش در سرور ناموفق بود.");
+          responseData = await response.json();
+          if (!responseData || !responseData.code) throw new Error("سرور کد سفارش معتبر برنگرداند.");
+          currentCode = String(responseData.code);
+        } else {
+          currentCode = makeDemoCode();
+          responseData = { code: currentCode, orderId: "DEMO-" + Date.now().toString().slice(-6), demo: true };
+        }
+        displayResult(payload, responseData);
+      } catch (error) {
+        showToast(error.message || "خطا در ثبت سفارش. دوباره تلاش کنید.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأیید اطلاعات و دریافت کد سفارش";
+      }
+    }
+
+    function displayResult(payload, response) {
+      const chosenNames = payload.items.map(item => item.name).join("، ");
+      $("formPanel").style.display = "none";
+      $("resultPanel").classList.add("show");
+      $("resultTitle").textContent = response.demo ? "دموی سفارش با موفقیت تکمیل شد" : "سفارش شما ثبت شد";
+      $("resultMessage").textContent = response.demo
+        ? "این کد آزمایشی است و هنوز سفارشی به سرور یا مدیر ارسال نشده است."
+        : "کد سفارش از سرور دریافت شد. برای ادامه وارد ربات شوید.";
+      $("resultDetails").innerHTML = `
+        <div class="result-row"><span>نام مشتری</span><strong>${escapeHtml(payload.customer.firstName)} ${escapeHtml(payload.customer.lastName)}</strong></div>
+        <div class="result-row"><span>شماره تماس</span><strong>${escapeHtml(payload.customer.phone)}</strong></div>
+        <div class="result-row"><span>خدمات انتخابی</span><strong>${escapeHtml(chosenNames)}</strong></div>
+        <div class="result-row"><span>مبلغ پایه</span><strong>${formatMoney(payload.total)}</strong></div>
+        ${response.orderId ? `<div class="result-row"><span>شماره سفارش</span><strong>${escapeHtml(String(response.orderId))}</strong></div>` : ""}`;
+      $("orderCode").textContent = currentCode;
+      $("telegramBtn").href = `https://t.me/${BOT_USERNAME}?start=${encodeURIComponent(currentCode)}`;
+      $("resultNotice").textContent = response.demo
+        ? "برای اتصال واقعی، API سرور را در ابتدای کد تنظیم کنید و ربات را به همان سرور متصل کنید."
+        : "در ربات Start را بزنید، گزینه تکمیل سفارش را انتخاب کنید و کد را ارسال کنید.";
+      $("resultPanel").scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        renderProducts();
+      });
+    });
+    $("checkoutBtn").addEventListener("click", showCheckout);
+    $("backBtn").addEventListener("click", () => $("services").scrollIntoView({behavior:"smooth"}));
+    $("orderForm").addEventListener("submit", submitOrder);
+    $("copyCodeBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(currentCode); showToast("کد سفارش کپی شد."); }
+      catch { showToast("کد را به‌صورت دستی کپی کنید: " + currentCode); }
+    });
+    $("newOrderBtn").addEventListener("click", () => {
+      selected.clear(); currentCode = "";
+      $("orderForm").reset();
+      $("checkout").classList.remove("show");
+      $("formPanel").style.display = "block";
+      $("resultPanel").classList.remove("show");
+      renderProducts(); renderSelection();
+      $("services").scrollIntoView({behavior:"smooth"});
+    });
+    $("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderSelection();
+  </script>
+</body>
+</html>
