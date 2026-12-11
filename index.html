@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteYar | ثبت سفارش</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: #f3f5fa;
+    color: #172033;
+    padding-bottom: 40px;
+}
+
+header {
+    background: linear-gradient(135deg,#101c3b,#244c91);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    border-radius: 0 0 25px 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+header p {
+    color: #dce8ff;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+    font-size: 20px;
+    border-right: 4px solid #2864d7;
+    padding-right: 12px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 13px;
+}
+
+.product {
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px #1720330b;
+}
+
+.product:hover {
+    transform: translateY(-3px);
+}
+
+.product.selected {
+    border-color: #16a34a;
+    background: #f0fff5;
+}
+
+.product .emoji {
+    font-size: 32px;
+}
+
+.product h3 {
+    font-size: 14px;
+}
+
+.product .price {
+    color: #16834a;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.product.selected::after {
+    content: "✓ انتخاب شد";
+    color: #16834a;
+    font-size: 11px;
+}
+
+.summary, .form-box {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 25px;
+    box-shadow: 0 4px 15px #1720330b;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+
+.total {
+    color: #16834a;
+    font-weight: bold;
+    font-size: 19px;
+    margin-top: 15px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce1eb;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #2864d7;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.checkbox input {
+    width: 18px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 11px;
+    padding: 15px;
+    width: 100%;
+    margin-top: 18px;
+    transition: .2s;
+}
+
+.order-btn {
+    background: #2563d9;
+    color: white;
+}
+
+.order-btn:hover {
+    background: #1649a8;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.result {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.order-code {
+    font-size: 30px;
+    color: #16834a;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin: 20px;
+}
+
+.telegram-btn {
+    background: #229ed9;
+    color: white;
+    display: block;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+@media(min-width:650px) {
+    .products {
+        grid-template-columns: repeat(3,1fr);
+    }
+}
+
+@media(min-width:900px) {
+    .products {
+        grid-template-columns: repeat(4,1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SiteYar</h1>
+    <p>سامانه ثبت سفارش طراحی سایت و ساخت ربات</p>
+    <p>کیفیت حرفه‌ای | قیمت اقتصادی</p>
+</header>
+
+<div class="container">
+
+<h2 class="section-title">انتخاب محصولات و خدمات</h2>
+
+<div id="products" class="products"></div>
+
+<div class="summary">
+    <h3>سبد سفارش شما</h3>
+    <div id="cart">
+        هنوز محصولی انتخاب نشده است.
+    </div>
+    <div class="total" id="total">
+        مجموع: ۰ تومان
+    </div>
+</div>
+
+<div class="form-box">
+    <h3>اطلاعات مشتری</h3>
+
+    <label>نام</label>
+    <input id="firstName" placeholder="نام خود را وارد کنید">
+
+    <label>نام خانوادگی</label>
+    <input id="lastName" placeholder="نام خانوادگی">
+
+    <label>شماره تماس</label>
+    <input id="phone" type="tel"
+    placeholder="09123456789">
+
+    <label class="checkbox">
+        <input type="checkbox" id="rules">
+        قوانین و شرایط ثبت سفارش را می‌پذیرم.
+    </label>
+
+    <button class="order-btn" id="submitBtn"
+    onclick="submitOrder()">
+        ثبت سفارش
+    </button>
+</div>
+
+<div class="result" id="result">
+    <h2 style="color:#16834a">سفارش ثبت شد!</h2>
+    <p>کد اختصاصی تکمیل سفارش شما:</p>
+
+    <div class="order-code" id="orderCode"></div>
+
+    <button class="order-btn"
+    onclick="copyCode()">
+        کپی کد سفارش
+    </button>
+
+    <a class="telegram-btn"
+    href="https://t.me/SiteYar_WebBot"
+    target="_blank">
+        ورود به ربات تلگرام
+    </a>
+
+    <p style="margin-top:15px;font-size:12px">
+        وارد ربات شوید، Start را بزنید،
+        سپس بخش تکمیل سفارش را انتخاب کنید.
+    </p>
+</div>
+
+</div>
+
+<footer>
+    © SiteYar - تمامی حقوق محفوظ است
+</footer>
+
+<script>
+
+const products = [
+ {id:1,name:"سایت شخصی",price:4500000,icon:"👤"},
+ {id:2,name:"سایت شرکتی",price:7000000,icon:"🏢"},
+ {id:3,name:"سایت فروشگاهی",price:10000000,icon:"🛒"},
+ {id:4,name:"سایت خبری",price:8000000,icon:"📰"},
+ {id:5,name:"لندینگ پیج",price:2500000,icon:"💻"},
+
+ {id:6,name:"ربات دکمه‌ای",price:2000000,icon:"🤖"},
+ {id:7,name:"ربات مدیریت گروه",price:3000000,icon:"👥"},
+ {id:8,name:"ربات ثبت سفارش",price:4000000,icon:"📋"},
+ {id:9,name:"ربات فروشگاهی",price:6000000,icon:"🏪"},
+ {id:10,name:"ربات پشتیبانی",price:4500000,icon:"🎧"},
+ {id:11,name:"ربات هوش مصنوعی",price:7000000,icon:"🧠"},
+
+ {id:12,name:"طراحی لوگو",price:700000,icon:"🎨"},
+ {id:13,name:"سئو اولیه",price:1500000,icon:"📈"},
+ {id:14,name:"اتصال درگاه پرداخت",price:800000,icon:"💳"}
+];
+
+let selected = [];
+let currentCode = "";
+
+const productsBox = document.getElementById("products");
+
+products.forEach(product => {
+
+    const div = document.createElement("div");
+
+    div.className = "product";
+    div.innerHTML = `
+        <div class="emoji">${product.icon}</div>
+        <h3>${product.name}</h3>
+        <div class="price">
+            ${product.price.toLocaleString("fa-IR")} تومان
+        </div>
+    `;
+
+    div.onclick = () => toggleProduct(product.id,div);
+
+    productsBox.appendChild(div);
+});
+
+function toggleProduct(id,element) {
+
+    if(selected.includes(id)) {
+        selected = selected.filter(x => x !== id);
+        element.classList.remove("selected");
+    } else {
+        selected.push(id);
+        element.classList.add("selected");
+    }
+
+    updateCart();
+}
+
+function updateCart() {
+
+    const cart = document.getElementById("cart");
+    const totalBox = document.getElementById("total");
+
+    let total = 0;
+
+    cart.innerHTML = "";
+
+    products
+    .filter(p => selected.includes(p.id))
+    .forEach(p => {
+
+        total += p.price;
+
+        cart.innerHTML += `
+        <div class="summary-row">
+            <span>${p.name}</span>
+            <span>${p.price.toLocaleString("fa-IR")} تومان</span>
+        </div>`;
+    });
+
+    if(selected.length === 0) {
+        cart.innerHTML = "هنوز محصولی انتخاب نشده است.";
+    }
+
+    totalBox.innerText =
+    "مجموع: " + total.toLocaleString("fa-IR") + " تومان";
+}
+
+function generateCode() {
+
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+    let code = "";
+
+    for(let i=0;i<5;i++) {
+        code += chars[Math.floor(Math.random()*chars.length)];
+    }
+
+    return code;
+}
+
+function submitOrder() {
+
+    const first = document.getElementById("firstName").value.trim();
+    const last = document.getElementById("lastName").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const rules = document.getElementById("rules").checked;
+
+    if(selected.length === 0) {
+        alert("لطفاً حداقل یک محصول انتخاب کنید.");
+        return;
+    }
+
+    if(!first || !last || !phone) {
+        alert("لطفاً اطلاعات خود را کامل کنید.");
+        return;
+    }
+
+    if(!/^09\d{9}$/.test(phone)) {
+        alert("شماره موبایل باید ۱۱ رقم و با 09 شروع شود.");
+        return;
+    }
+
+    if(!rules) {
+        alert("لطفاً قوانین را تأیید کنید.");
+        return;
+    }
+
+    currentCode = generateCode();
+
+    document.getElementById("orderCode").innerText = currentCode;
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior:"smooth"
+    });
+
+    document.getElementById("submitBtn").disabled = true;
+}
+
+function copyCode() {
+
+    navigator.clipboard.writeText(currentCode)
+    .then(() => alert("کد سفارش کپی شد."))
+    .catch(() => alert("کد شما: " + currentCode));
+}
+
+</script>
+
+</body>
+</html>
