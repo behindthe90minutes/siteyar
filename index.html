@@ -1,142 +1,777 @@
 
-/* تم مشکی، طوسی و طلایی SiteYar */
-:root {
-    --primary: #b58a36;
-    --dark: #111111;
-    --green: #9a762b;
-    --muted: #737373;
-    --background: #eeeeee;
-}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="SiteYar؛ طراحی سایت حرفه‌ای و ساخت ربات تلگرام">
+  <title>SiteYar | طراحی سایت و ربات تلگرام</title>
 
-body {
-    background: #ededed;
-    color: #202020;
-}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
 
-header {
-    background:
-        radial-gradient(circle at 15% 15%, #39332a, transparent 34%),
-        linear-gradient(135deg, #090909, #202020 58%, #39342b);
-    border-bottom: 3px solid #b58a36;
-}
+    :root {
+      --gold: #c49a45;
+      --gold-light: #e4c77e;
+      --dark: #101010;
+      --gray: #777;
+      --bg: #f2f2f2;
+      --white: #fff;
+    }
 
-.logo span,
-.hero h1 span {
-    color: #d7b568;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-.hero .tag {
-    background: #d2ad5b18;
-    border-color: #c6a45c66;
-    color: #ead7a8;
-}
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg);
+      color: #222;
+      line-height: 1.8;
+    }
 
-.hero p {
-    color: #d0d0d0;
-}
+    button, input {
+      font-family: inherit;
+    }
 
-.hero-btn {
-    background: linear-gradient(135deg, #d9bd79, #ad8435);
-    color: #17130b;
-}
+    header {
+      background:
+        radial-gradient(circle at 15% 15%, #39332a, transparent 35%),
+        linear-gradient(135deg, #080808, #242424 65%, #39342b);
+      color: white;
+      padding: 22px 7%;
+      border-bottom: 3px solid var(--gold);
+    }
 
-.section-heading h2 {
-    border-right-color: #b58a36;
-}
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
 
-.product {
-    background: #fff;
-    border-color: #e3e0d8;
-    box-shadow: 0 6px 22px #1111110b;
-}
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
 
-.product:hover {
-    box-shadow: 0 12px 26px #a8843b20;
-}
+    .logo span {
+      color: var(--gold-light);
+    }
 
-.product.selected {
-    border-color: #b58a36;
-    background: #fbf8f0;
-}
+    nav a {
+      color: #eee;
+      text-decoration: none;
+      margin-right: 17px;
+      font-size: 14px;
+    }
 
-.product .emoji {
-    background: #f2efe8;
-}
+    nav a:hover {
+      color: var(--gold-light);
+    }
 
-.product .price,
-.product.selected::after {
-    color: #9a762b;
-}
+    .hero {
+      text-align: center;
+      padding: 75px 15px 85px;
+      max-width: 850px;
+      margin: auto;
+    }
 
-.summary,
-.form-box,
-.result {
-    border: 1px solid #e6e2d9;
-    box-shadow: 0 8px 28px #1111110c;
-}
+    .tag {
+      display: inline-block;
+      color: var(--gold-light);
+      border: 1px solid #c49a4566;
+      background: #d2ad5b18;
+      padding: 5px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
 
-.cart-count {
-    background: #f4eddd;
-    color: #89651f;
-}
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
 
-.total {
-    color: #987126;
-}
+    .hero h1 span {
+      color: var(--gold-light);
+    }
 
-input:focus {
-    border-color: #b58a36;
-    box-shadow: 0 0 0 3px #b58a361c;
-}
+    .hero p {
+      color: #ccc;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
 
-.checkbox input {
-    accent-color: #a47c2d;
-}
+    .hero-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, #e4c77e, #ad8435);
+      color: #17130b;
+      padding: 12px 30px;
+      border-radius: 10px;
+      font-weight: 800;
+      transition: .2s;
+    }
 
-.order-btn {
-    background: linear-gradient(135deg, #252525, #090909);
-    border: 1px solid #b58a36;
-    color: #e8cf91;
-}
+    .hero-btn:hover {
+      transform: translateY(-3px);
+    }
 
-.order-btn:hover {
-    background: linear-gradient(135deg, #39352e, #111);
-}
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 45px 18px;
+    }
 
-.result {
-    border-color: #d8c69f;
-}
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
 
-.success-icon {
-    background: #f4eddd;
-    color: #9a762b;
-}
+    .section-heading h2 {
+      display: inline-block;
+      border-right: 4px solid var(--gold);
+      padding-right: 12px;
+      font-size: 25px;
+    }
 
-.result h2 {
-    color: #94702b;
-}
+    .section-heading p {
+      color: var(--gray);
+      font-size: 14px;
+      margin-top: 8px;
+    }
 
-.order-code {
-    background: #faf7ef;
-    border-color: #b58a36;
-    color: #8c6824;
-}
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 17px;
+    }
 
-.copy-btn {
-    background: #f1eadb;
-    color: #77591e;
-}
+    .product {
+      background: white;
+      border: 1px solid #e3e0d8;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 6px 22px #1111110b;
+      transition: .2s;
+      cursor: pointer;
+      position: relative;
+    }
 
-.telegram-btn {
-    background: linear-gradient(135deg, #2c2c2c, #111);
-    color: #e8cf91;
-    border: 1px solid #b58a36;
-}
+    .product:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px #a8843b20;
+    }
 
-.telegram-btn:hover {
-    background: #444;
-}
+    .product.selected {
+      border: 2px solid var(--gold);
+      background: #fbf8f0;
+    }
 
-footer {
-    color: #777;
-}
+    .product .emoji {
+      font-size: 30px;
+      background: #f2efe8;
+      width: 55px;
+      height: 55px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .product h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .product p {
+      color: #777;
+      font-size: 13px;
+      min-height: 48px;
+    }
+
+    .product .price {
+      color: #987126;
+      font-size: 17px;
+      font-weight: 900;
+      margin-top: 12px;
+    }
+
+    .product .choose {
+      display: block;
+      font-size: 12px;
+      color: #888;
+      margin-top: 7px;
+    }
+
+    .product.selected .choose {
+      color: #987126;
+      font-weight: bold;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .summary, .form-box, .result {
+      background: white;
+      border: 1px solid #e6e2d9;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 28px #1111110c;
+    }
+
+    .summary h3, .form-box h3 {
+      margin-bottom: 15px;
+    }
+
+    #cartItems {
+      list-style: none;
+      color: #555;
+      font-size: 13px;
+    }
+
+    #cartItems li {
+      padding: 7px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .total {
+      color: #987126;
+      font-size: 22px;
+      font-weight: 900;
+      margin-top: 20px;
+    }
+
+    .cart-count {
+      background: #f4eddd;
+      color: #89651f;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 9px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #b58a361c;
+    }
+
+    .terms {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      margin: 15px 0;
+    }
+
+    .terms input {
+      accent-color: #a47c2d;
+    }
+
+    .order-btn {
+      width: 100%;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #252525, #090909);
+      color: #e8cf91;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .order-btn:hover {
+      background: #39352e;
+    }
+
+    .order-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .result {
+      display: none;
+      margin-top: 22px;
+      text-align: center;
+      border-color: #d8c69f;
+    }
+
+    .success-icon {
+      background: #f4eddd;
+      color: #9a762b;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      font-size: 27px;
+    }
+
+    .result h2 {
+      color: #94702b;
+      margin-bottom: 10px;
+    }
+
+    .order-code {
+      direction: ltr;
+      display: inline-block;
+      background: #faf7ef;
+      border: 1px dashed var(--gold);
+      color: #8c6824;
+      padding: 10px 22px;
+      border-radius: 9px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin: 12px 0;
+    }
+
+    .copy-btn, .telegram-btn {
+      display: inline-block;
+      text-decoration: none;
+      border: 0;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .copy-btn {
+      background: #f1eadb;
+      color: #77591e;
+    }
+
+    .telegram-btn {
+      background: #171717;
+      color: #e8cf91;
+      border: 1px solid var(--gold);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 15px;
+      background: #111;
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 40px;
+    }
+
+    footer span {
+      color: var(--gold-light);
+    }
+
+    @media(max-width: 750px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      nav div:last-child {
+        text-align: center;
+      }
+
+      .hero {
+        padding: 55px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Site<span>Yar</span></div>
+    <div>
+      <a href="#services">خدمات</a>
+      <a href="#order">ثبت سفارش</a>
+      <a href="https://t.me/SiteYar_WebBot" target="_blank">ربات تلگرام</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="tag">طراحی حرفه‌ای، رشد هوشمند</div>
+    <h1>ایده شما، با <span>SiteYar</span> واقعی می‌شود</h1>
+    <p>
+      طراحی انواع وب‌سایت، ساخت ربات تلگرام و ارائه خدمات دیجیتال
+      با کیفیت و پشتیبانی مناسب.
+    </p>
+    <a class="hero-btn" href="#services">مشاهده خدمات و قیمت‌ها</a>
+  </section>
+</header>
+
+<main class="container" id="services">
+
+  <div class="section-heading">
+    <h2>خدمات و تعرفه‌ها</h2>
+    <p>خدمات موردنظرت را انتخاب کن و هزینه سفارش را ببین.</p>
+  </div>
+
+  <div class="products" id="products">
+
+    <div class="product" data-name="طراحی سایت شخصی" data-price="7000000">
+      <div class="emoji">👤</div>
+      <h3>طراحی سایت شخصی</h3>
+      <p>ساخت وب‌سایت شخصی و معرفی نمونه‌کارها.</p>
+      <div class="price">۷,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="طراحی سایت شرکتی" data-price="12000000">
+      <div class="emoji">🏢</div>
+      <h3>طراحی سایت شرکتی</h3>
+      <p>سایت حرفه‌ای معرفی شرکت و خدمات.</p>
+      <div class="price">۱۲,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="طراحی فروشگاه اینترنتی" data-price="18000000">
+      <div class="emoji">🛍️</div>
+      <h3>فروشگاه اینترنتی</h3>
+      <p>فروش آنلاین محصولات و مدیریت سفارش‌ها.</p>
+      <div class="price">۱۸,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="طراحی سایت خبری" data-price="15000000">
+      <div class="emoji">📰</div>
+      <h3>سایت خبری و مجله‌ای</h3>
+      <p>انتشار اخبار، مقالات و دسته‌بندی مطالب.</p>
+      <div class="price">۱۵,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="طراحی لندینگ پیج" data-price="8000000">
+      <div class="emoji">🎯</div>
+      <h3>لندینگ پیج</h3>
+      <p>صفحه فرود حرفه‌ای برای معرفی محصول یا خدمات.</p>
+      <div class="price">۸,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="ربات تلگرام ساده" data-price="7000000">
+      <div class="emoji">🤖</div>
+      <h3>ربات تلگرام ساده</h3>
+      <p>منوها، پیام‌های خودکار و پاسخ‌گویی اولیه.</p>
+      <div class="price">۷,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="ربات پشتیبانی تلگرام" data-price="10000000">
+      <div class="emoji">💬</div>
+      <h3>ربات پشتیبانی</h3>
+      <p>دریافت پیام کاربران و ارتباط با مدیر.</p>
+      <div class="price">۱۰,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="ربات فروشگاهی تلگرام" data-price="15000000">
+      <div class="emoji">🛒</div>
+      <h3>ربات فروشگاهی</h3>
+      <p>نمایش محصولات و دریافت سفارش مشتریان.</p>
+      <div class="price">۱۵,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="ربات عضویت و اشتراک" data-price="9000000">
+      <div class="emoji">🔐</div>
+      <h3>ربات عضویت و اشتراک</h3>
+      <p>مدیریت عضویت و بررسی وضعیت کاربران.</p>
+      <div class="price">۹,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="ربات اختصاصی تلگرام" data-price="20000000">
+      <div class="emoji">⚙️</div>
+      <h3>ربات اختصاصی</h3>
+      <p>پیاده‌سازی امکانات اختصاصی طبق نیاز پروژه.</p>
+      <div class="price">۲۰,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="طراحی لوگو" data-price="7000000">
+      <div class="emoji">🎨</div>
+      <h3>طراحی لوگو</h3>
+      <p>طراحی هویت بصری و لوگوی اختصاصی برند.</p>
+      <div class="price">۷,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="خدمات سئو" data-price="8000000">
+      <div class="emoji">📈</div>
+      <h3>خدمات سئو</h3>
+      <p>بهینه‌سازی اولیه سایت برای موتورهای جست‌وجو.</p>
+      <div class="price">۸,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="اتصال درگاه پرداخت" data-price="7000000">
+      <div class="emoji">💳</div>
+      <h3>اتصال درگاه پرداخت</h3>
+      <p>راه‌اندازی و اتصال درگاه پرداخت به وب‌سایت.</p>
+      <div class="price">۷,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+    <div class="product" data-name="پشتیبانی و نگهداری سایت" data-price="7000000">
+      <div class="emoji">🛠️</div>
+      <h3>پشتیبانی و نگهداری سایت</h3>
+      <p>بررسی، رفع مشکلات و نگهداری فنی سایت.</p>
+      <div class="price">۷,۰۰۰,۰۰۰ تومان</div>
+      <span class="choose">برای انتخاب کلیک کن</span>
+    </div>
+
+  </div>
+
+  <section id="order" style="margin-top:55px">
+    <div class="section-heading">
+      <h2>ثبت سفارش</h2>
+      <p>اطلاعاتت را وارد کن تا درخواستت آماده شود.</p>
+    </div>
+
+    <div class="layout">
+
+      <div class="summary">
+        <h3>🧾 سبد خدمات <span class="cart-count" id="count">۰ مورد</span></h3>
+        <ul id="cartItems">
+          <li>هنوز خدمتی انتخاب نشده است.</li>
+        </ul>
+        <div class="total" id="total">مجموع: ۰ تومان</div>
+      </div>
+
+      <div class="form-box">
+        <h3>اطلاعات مشتری</h3>
+
+        <form id="orderForm">
+          <div class="field">
+            <label for="firstName">نام</label>
+            <input id="firstName" type="text" placeholder="نام شما" required>
+          </div>
+
+          <div class="field">
+            <label for="lastName">نام خانوادگی</label>
+            <input id="lastName" type="text" placeholder="نام خانوادگی شما" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">شماره تماس</label>
+            <input id="phone" type="tel" inputmode="tel"
+              placeholder="مثلاً 09123456789" required>
+          </div>
+
+          <label class="terms">
+            <input type="checkbox" id="agree" required>
+            اطلاعات واردشده را تأیید می‌کنم.
+          </label>
+
+          <button class="order-btn" id="submitBtn" type="submit">
+            آماده‌سازی سفارش
+          </button>
+        </form>
+
+        <div class="result" id="result">
+          <div class="success-icon">✓</div>
+          <h2>درخواست آماده شد!</h2>
+          <p>کد پیگیری موقت شما:</p>
+          <div class="order-code" id="orderCode"></div>
+          <br>
+          <button class="copy-btn" type="button" onclick="copyCode()">
+            کپی کد
+          </button>
+          <a class="telegram-btn" id="telegramLink"
+             href="https://t.me/SiteYar_WebBot" target="_blank">
+            ارسال درخواست در تلگرام
+          </a>
+          <p style="font-size:12px;color:#777;margin-top:12px">
+            برای ثبت نهایی سفارش، اطلاعات و کد را برای پشتیبانی ارسال کن.
+            این کد فعلاً در سایت تولید می‌شود و هنوز در پایگاه داده ربات ثبت نشده است.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>تمامی حقوق برای <span>SiteYar</span> محفوظ است.</p>
+  <p>طراحی سایت و توسعه ربات تلگرام</p>
+  <p>
+    ارتباط با ما:
+    <a href="https://t.me/SiteYar_WebBot"
+       style="color:#e4c77e;text-decoration:none">
+      ربات تلگرام SiteYar
+    </a>
+  </p>
+</footer>
+
+<script>
+  const products = document.querySelectorAll('.product');
+  const cartItems = document.getElementById('cartItems');
+  const totalBox = document.getElementById('total');
+  const countBox = document.getElementById('count');
+
+  let selected = [];
+
+  const toman = number =>
+    new Intl.NumberFormat('fa-IR').format(number) + ' تومان';
+
+  function updateCart() {
+    selected = [...document.querySelectorAll('.product.selected')];
+
+    cartItems.innerHTML = '';
+
+    if (selected.length === 0) {
+      cartItems.innerHTML =
+        '<li>هنوز خدمتی انتخاب نشده است.</li>';
+    }
+
+    let total = 0;
+
+    selected.forEach(product => {
+      const name = product.dataset.name;
+      const price = Number(product.dataset.price);
+      total += price;
+
+      const li = document.createElement('li');
+      const nameSpan = document.createElement('span');
+      const priceSpan = document.createElement('strong');
+
+      nameSpan.textContent = name;
+      priceSpan.textContent = toman(price);
+
+      li.append(nameSpan, priceSpan);
+      cartItems.appendChild(li);
+    });
+
+    totalBox.textContent = 'مجموع: ' + toman(total);
+    countBox.textContent =
+      new Intl.NumberFormat('fa-IR').format(selected.length) + ' مورد';
+  }
+
+  products.forEach(product => {
+    product.addEventListener('click', () => {
+      product.classList.toggle('selected');
+
+      const label = product.querySelector('.choose');
+      label.textContent = product.classList.contains('selected')
+        ? '✓ انتخاب شده'
+        : 'برای انتخاب کلیک کن';
+
+      updateCart();
+    });
+  });
+
+  function generateCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+
+    for (let i = 0; i < 5; i++) {
+      code += chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    return code;
+  }
+
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    if (selected.length === 0) {
+      alert('لطفاً حداقل یک خدمت انتخاب کن.');
+      return;
+    }
+
+    const first = document.getElementById('firstName').value.trim();
+    const last = document.getElementById('lastName').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+
+    if (!first || !last || !phone) {
+      alert('لطفاً تمام اطلاعات را وارد کن.');
+      return;
+    }
+
+    const code = generateCode();
+    const total = selected.reduce(
+      (sum, p) => sum + Number(p.dataset.price), 0
+    );
+
+    const services = selected.map(p => p.dataset.name).join('، ');
+
+    document.getElementById('orderCode').textContent = code;
+
+    const message =
+      'سلام، درخواست سفارش SiteYar دارم.%0A' +
+      'کد پیگیری: ' + code + '%0A' +
+      'نام: ' + encodeURIComponent(first + ' ' + last) + '%0A' +
+      'شماره تماس: ' + encodeURIComponent(phone) + '%0A' +
+      'خدمات: ' + encodeURIComponent(services) + '%0A' +
+      'مجموع: ' + encodeURIComponent(toman(total));
+
+    document.getElementById('telegramLink').href =
+      'https://t.me/SiteYar_WebBot?text=' + message;
+
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('submitBtn').disabled = true;
+
+    document.getElementById('result').scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+  });
+
+  function copyCode() {
+    const code = document.getElementById('orderCode').textContent;
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(code)
+        .then(() => alert('کد کپی شد.'))
+        .catch(() => alert('کد شما: ' + code));
+    } else {
+      alert('کد شما: ' + code);
+    }
+  }
+</script>
+
+</body>
+</html>
