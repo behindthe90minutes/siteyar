@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SiteYar | ثبت سفارش</title>
+<meta name="theme-color" content="#101c3b">
+<title>SiteYar | طراحی سایت و ربات تلگرام</title>
 
 <style>
 * {
@@ -13,123 +14,251 @@
     padding: 0;
 }
 
+:root {
+    --primary: #2864d7;
+    --dark: #101c3b;
+    --green: #16a34a;
+    --muted: #64748b;
+    --background: #f4f7fc;
+}
+
 body {
     font-family: Tahoma, sans-serif;
-    background: #f3f5fa;
+    background: var(--background);
     color: #172033;
-    padding-bottom: 40px;
+    line-height: 1.8;
+    padding-bottom: 35px;
 }
+
+button, input {
+    font-family: inherit;
+}
+
+/* Header */
 
 header {
     background: linear-gradient(135deg,#101c3b,#244c91);
     color: white;
-    padding: 35px 20px;
-    text-align: center;
-    border-radius: 0 0 25px 25px;
+    padding: 20px 7%;
 }
 
-header h1 {
-    font-size: 32px;
+.navbar {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #69a5ff;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    opacity: .9;
+}
+
+.hero {
+    max-width: 1150px;
+    margin: auto;
+    padding: 75px 10px 85px;
+    text-align: center;
+}
+
+.hero .tag {
+    display: inline-block;
+    background: #ffffff18;
+    border: 1px solid #ffffff30;
+    border-radius: 30px;
+    padding: 6px 17px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(27px,5vw,43px);
+    line-height: 1.7;
     margin-bottom: 12px;
 }
 
-header p {
-    color: #dce8ff;
-    font-size: 14px;
+.hero h1 span {
+    color: #75adff;
 }
 
+.hero p {
+    color: #dce8ff;
+    font-size: 14px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 27px;
+    background: white;
+    color: #1d4fa5;
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Main */
+
 .container {
-    max-width: 950px;
+    max-width: 1050px;
     margin: 30px auto;
     padding: 15px;
 }
 
-.section-title {
-    margin: 30px 0 18px;
-    font-size: 20px;
-    border-right: 4px solid #2864d7;
+.section-heading {
+    margin: 40px 0 20px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    border-right: 4px solid var(--primary);
     padding-right: 12px;
 }
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+/* Products */
 
 .products {
     display: grid;
     grid-template-columns: repeat(2,1fr);
-    gap: 13px;
+    gap: 15px;
 }
 
 .product {
     background: white;
     border: 2px solid transparent;
-    border-radius: 16px;
-    padding: 18px 10px;
+    border-radius: 17px;
+    padding: 22px 10px;
     text-align: center;
     cursor: pointer;
-    transition: .2s;
-    min-height: 145px;
+    transition: .25s;
+    min-height: 155px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    box-shadow: 0 4px 15px #1720330b;
+    gap: 9px;
+    box-shadow: 0 5px 20px #17203309;
 }
 
 .product:hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px #2864d71a;
 }
 
 .product.selected {
-    border-color: #16a34a;
+    border-color: var(--green);
     background: #f0fff5;
 }
 
 .product .emoji {
-    font-size: 32px;
+    font-size: 34px;
+    background: #f1f5ff;
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
 }
 
 .product h3 {
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .product .price {
-    color: #16834a;
+    color: var(--green);
     font-size: 12px;
     font-weight: bold;
 }
 
 .product.selected::after {
-    content: "✓ انتخاب شد";
-    color: #16834a;
+    content: "✓ انتخاب شده";
+    color: var(--green);
     font-size: 11px;
 }
 
-.summary, .form-box {
+/* Summary */
+
+.summary, .form-box, .result {
     background: white;
-    border-radius: 18px;
-    padding: 20px;
+    border-radius: 20px;
+    padding: 24px;
     margin-top: 25px;
-    box-shadow: 0 4px 15px #1720330b;
+    box-shadow: 0 5px 25px #1720330b;
+}
+
+.summary h3, .form-box h3 {
+    font-size: 17px;
+    margin-bottom: 15px;
 }
 
 .summary-row {
     display: flex;
     justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid #eee;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 12px;
+}
+
+.empty-cart {
+    color: #94a3b8;
     font-size: 13px;
+    padding: 10px 0;
+}
+
+.cart-count {
+    display: inline-block;
+    background: #eaf1ff;
+    color: var(--primary);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 11px;
+    margin-right: 7px;
 }
 
 .total {
-    color: #16834a;
+    display: flex;
+    justify-content: space-between;
+    color: var(--green);
     font-weight: bold;
-    font-size: 19px;
-    margin-top: 15px;
+    font-size: 18px;
+    margin-top: 17px;
 }
+
+/* Form */
 
 label {
     display: block;
-    margin: 15px 0 8px;
-    font-size: 13px;
+    margin: 17px 0 8px;
+    font-size: 12px;
     font-weight: bold;
 }
 
@@ -137,35 +266,40 @@ input {
     width: 100%;
     padding: 14px;
     border: 1px solid #dce1eb;
-    border-radius: 10px;
+    border-radius: 11px;
     outline: none;
-    font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
+    background: #fbfcff;
+    transition: .2s;
 }
 
 input:focus {
-    border-color: #2864d7;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px #2864d715;
 }
 
 .checkbox {
     display: flex;
     align-items: center;
     gap: 9px;
-    font-size: 13px;
-    margin-top: 18px;
+    font-size: 12px;
+    margin-top: 20px;
+    font-weight: normal;
 }
 
 .checkbox input {
-    width: 18px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary);
 }
 
 button {
     border: none;
     cursor: pointer;
-    font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
-    border-radius: 11px;
+    border-radius: 12px;
     padding: 15px;
     width: 100%;
     margin-top: 18px;
@@ -173,12 +307,14 @@ button {
 }
 
 .order-btn {
-    background: #2563d9;
+    background: linear-gradient(135deg,#2864d7,#1749a5);
     color: white;
+    box-shadow: 0 5px 15px #2864d733;
 }
 
 .order-btn:hover {
-    background: #1649a8;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px #2864d744;
 }
 
 button:disabled {
@@ -186,21 +322,54 @@ button:disabled {
     cursor: not-allowed;
 }
 
+/* Result */
+
 .result {
     display: none;
-    background: white;
-    padding: 25px;
-    border-radius: 18px;
-    margin-top: 25px;
     text-align: center;
+    border: 1px solid #d9f5e3;
+}
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    background: #e7f9ed;
+    color: var(--green);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin: 0 auto 15px;
+}
+
+.result h2 {
+    color: var(--green);
+    font-size: 22px;
+}
+
+.result p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
 }
 
 .order-code {
-    font-size: 30px;
-    color: #16834a;
+    display: inline-block;
+    background: #f0fff5;
+    border: 1px dashed #16a34a;
+    border-radius: 13px;
+    padding: 12px 25px;
+    font-size: 31px;
+    color: var(--green);
     font-weight: bold;
-    letter-spacing: 3px;
-    margin: 20px;
+    letter-spacing: 4px;
+    margin: 20px 0;
+    direction: ltr;
+}
+
+.copy-btn {
+    background: #eaf1ff;
+    color: var(--primary);
 }
 
 .telegram-btn {
@@ -211,14 +380,24 @@ button:disabled {
     padding: 15px;
     border-radius: 12px;
     margin-top: 15px;
+    font-size: 13px;
 }
+
+.telegram-btn:hover {
+    background: #1689c2;
+}
+
+/* Footer */
 
 footer {
     text-align: center;
-    color: #888;
-    font-size: 12px;
-    margin-top: 40px;
+    color: #8993a5;
+    font-size: 11px;
+    margin-top: 45px;
+    padding: 20px;
 }
+
+/* Responsive */
 
 @media(min-width:650px) {
     .products {
@@ -231,79 +410,123 @@ footer {
         grid-template-columns: repeat(4,1fr);
     }
 }
+
+@media(max-width:500px) {
+    .hero {
+        padding: 55px 10px;
+    }
+
+    .summary, .form-box, .result {
+        padding: 18px;
+    }
+
+    .total {
+        font-size: 15px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>SiteYar</h1>
-    <p>سامانه ثبت سفارش طراحی سایت و ساخت ربات</p>
-    <p>کیفیت حرفه‌ای | قیمت اقتصادی</p>
+    <div class="navbar">
+        <div class="logo">Site<span>Yar</span></div>
+        <a class="nav-link" href="#services">خدمات ما</a>
+    </div>
+
+    <div class="hero">
+        <div class="tag">راهکارهای دیجیتال و هوشمند</div>
+
+        <h1>
+            کسب‌وکار خودت را<br>
+            با <span>SiteYar</span> حرفه‌ای‌تر کن
+        </h1>
+
+        <p>
+            طراحی انواع وب‌سایت و ساخت ربات تلگرام
+            با کیفیت حرفه‌ای و قیمت اقتصادی
+        </p>
+
+        <a href="#services" class="hero-btn">
+            مشاهده خدمات و ثبت سفارش
+        </a>
+    </div>
 </header>
 
 <div class="container">
 
-<h2 class="section-title">انتخاب محصولات و خدمات</h2>
-
-<div id="products" class="products"></div>
-
-<div class="summary">
-    <h3>سبد سفارش شما</h3>
-    <div id="cart">
-        هنوز محصولی انتخاب نشده است.
+    <div class="section-heading" id="services">
+        <h2>انتخاب خدمات</h2>
+        <p>خدمات موردنظرت را انتخاب کن تا به سبد سفارش اضافه شوند.</p>
     </div>
-    <div class="total" id="total">
-        مجموع: ۰ تومان
+
+    <div id="products" class="products"></div>
+
+    <div class="summary">
+        <h3>
+            سبد سفارش شما
+            <span class="cart-count" id="cartCount">۰ خدمت</span>
+        </h3>
+
+        <div id="cart">
+            <div class="empty-cart">هنوز خدمتی انتخاب نشده است.</div>
+        </div>
+
+        <div class="total" id="total">
+            <span>مبلغ نهایی</span>
+            <span>۰ تومان</span>
+        </div>
     </div>
-</div>
 
-<div class="form-box">
-    <h3>اطلاعات مشتری</h3>
+    <div class="form-box">
+        <h3>اطلاعات مشتری</h3>
+        <p style="font-size:12px;color:#8792a4">
+            برای ثبت سفارش، اطلاعات زیر را وارد کن.
+        </p>
 
-    <label>نام</label>
-    <input id="firstName" placeholder="نام خود را وارد کنید">
+        <label for="firstName">نام</label>
+        <input id="firstName" maxlength="50" placeholder="نام خود را وارد کنید">
 
-    <label>نام خانوادگی</label>
-    <input id="lastName" placeholder="نام خانوادگی">
+        <label for="lastName">نام خانوادگی</label>
+        <input id="lastName" maxlength="60" placeholder="نام خانوادگی">
 
-    <label>شماره تماس</label>
-    <input id="phone" type="tel"
-    placeholder="09123456789">
+        <label for="phone">شماره تماس</label>
+        <input id="phone" type="tel" inputmode="numeric"
+        maxlength="11" placeholder="09123456789">
 
-    <label class="checkbox">
-        <input type="checkbox" id="rules">
-        قوانین و شرایط ثبت سفارش را می‌پذیرم.
-    </label>
+        <label class="checkbox">
+            <input type="checkbox" id="rules">
+            قوانین و شرایط ثبت سفارش را می‌پذیرم.
+        </label>
 
-    <button class="order-btn" id="submitBtn"
-    onclick="submitOrder()">
-        ثبت سفارش
-    </button>
-</div>
+        <button class="order-btn" id="submitBtn" onclick="submitOrder()">
+            ثبت سفارش و دریافت کد
+        </button>
+    </div>
 
-<div class="result" id="result">
-    <h2 style="color:#16834a">سفارش ثبت شد!</h2>
-    <p>کد اختصاصی تکمیل سفارش شما:</p>
+    <div class="result" id="result">
+        <div class="success-icon">✓</div>
 
-    <div class="order-code" id="orderCode"></div>
+        <h2>سفارش شما آماده شد!</h2>
+        <p>کد اختصاصی تکمیل سفارش:</p>
 
-    <button class="order-btn"
-    onclick="copyCode()">
-        کپی کد سفارش
-    </button>
+        <div class="order-code" id="orderCode"></div>
 
-    <a class="telegram-btn"
-    href="https://t.me/SiteYar_WebBot"
-    target="_blank">
-        ورود به ربات تلگرام
-    </a>
+        <button class="copy-btn" onclick="copyCode()">
+            کپی کد سفارش
+        </button>
 
-    <p style="margin-top:15px;font-size:12px">
-        وارد ربات شوید، Start را بزنید،
-        سپس بخش تکمیل سفارش را انتخاب کنید.
-    </p>
-</div>
+        <a class="telegram-btn"
+        href="https://t.me/SiteYar_WebBot"
+        target="_blank" rel="noopener">
+            ورود به ربات تلگرام
+        </a>
+
+        <p style="margin-top:15px">
+            وارد ربات شوید، Start را بزنید و بخش تکمیل سفارش را انتخاب کنید.
+        </p>
+    </div>
 
 </div>
 
@@ -319,14 +542,12 @@ const products = [
  {id:3,name:"سایت فروشگاهی",price:10000000,icon:"🛒"},
  {id:4,name:"سایت خبری",price:8000000,icon:"📰"},
  {id:5,name:"لندینگ پیج",price:2500000,icon:"💻"},
-
  {id:6,name:"ربات دکمه‌ای",price:2000000,icon:"🤖"},
  {id:7,name:"ربات مدیریت گروه",price:3000000,icon:"👥"},
  {id:8,name:"ربات ثبت سفارش",price:4000000,icon:"📋"},
  {id:9,name:"ربات فروشگاهی",price:6000000,icon:"🏪"},
  {id:10,name:"ربات پشتیبانی",price:4500000,icon:"🎧"},
  {id:11,name:"ربات هوش مصنوعی",price:7000000,icon:"🧠"},
-
  {id:12,name:"طراحی لوگو",price:700000,icon:"🎨"},
  {id:13,name:"سئو اولیه",price:1500000,icon:"📈"},
  {id:14,name:"اتصال درگاه پرداخت",price:800000,icon:"💳"}
@@ -338,7 +559,6 @@ let currentCode = "";
 const productsBox = document.getElementById("products");
 
 products.forEach(product => {
-
     const div = document.createElement("div");
 
     div.className = "product";
@@ -350,13 +570,11 @@ products.forEach(product => {
         </div>
     `;
 
-    div.onclick = () => toggleProduct(product.id,div);
-
+    div.onclick = () => toggleProduct(product.id, div);
     productsBox.appendChild(div);
 });
 
-function toggleProduct(id,element) {
-
+function toggleProduct(id, element) {
     if(selected.includes(id)) {
         selected = selected.filter(x => x !== id);
         element.classList.remove("selected");
@@ -369,57 +587,62 @@ function toggleProduct(id,element) {
 }
 
 function updateCart() {
-
     const cart = document.getElementById("cart");
     const totalBox = document.getElementById("total");
+    const countBox = document.getElementById("cartCount");
 
     let total = 0;
-
     cart.innerHTML = "";
 
     products
     .filter(p => selected.includes(p.id))
     .forEach(p => {
-
         total += p.price;
 
-        cart.innerHTML += `
-        <div class="summary-row">
-            <span>${p.name}</span>
-            <span>${p.price.toLocaleString("fa-IR")} تومان</span>
-        </div>`;
+        const row = document.createElement("div");
+        row.className = "summary-row";
+
+        const name = document.createElement("span");
+        name.textContent = p.name;
+
+        const price = document.createElement("span");
+        price.textContent = p.price.toLocaleString("fa-IR") + " تومان";
+
+        row.append(name, price);
+        cart.appendChild(row);
     });
 
     if(selected.length === 0) {
-        cart.innerHTML = "هنوز محصولی انتخاب نشده است.";
+        cart.innerHTML = '<div class="empty-cart">هنوز خدمتی انتخاب نشده است.</div>';
     }
 
-    totalBox.innerText =
-    "مجموع: " + total.toLocaleString("fa-IR") + " تومان";
+    countBox.textContent = selected.length.toLocaleString("fa-IR") + " خدمت";
+
+    totalBox.innerHTML = `
+        <span>مبلغ نهایی</span>
+        <span>${total.toLocaleString("fa-IR")} تومان</span>
+    `;
 }
 
 function generateCode() {
-
     const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-
     let code = "";
 
-    for(let i=0;i<5;i++) {
-        code += chars[Math.floor(Math.random()*chars.length)];
+    for(let i = 0; i < 5; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
     }
 
     return code;
 }
 
 function submitOrder() {
-
     const first = document.getElementById("firstName").value.trim();
     const last = document.getElementById("lastName").value.trim();
     const phone = document.getElementById("phone").value.trim();
     const rules = document.getElementById("rules").checked;
 
     if(selected.length === 0) {
-        alert("لطفاً حداقل یک محصول انتخاب کنید.");
+        alert("لطفاً حداقل یک خدمت انتخاب کنید.");
         return;
     }
 
@@ -440,22 +663,26 @@ function submitOrder() {
 
     currentCode = generateCode();
 
-    document.getElementById("orderCode").innerText = currentCode;
-
+    document.getElementById("orderCode").textContent = currentCode;
     document.getElementById("result").style.display = "block";
-
     document.getElementById("result").scrollIntoView({
-        behavior:"smooth"
+        behavior: "smooth",
+        block: "center"
     });
 
     document.getElementById("submitBtn").disabled = true;
 }
 
 function copyCode() {
+    if(!currentCode) return;
 
-    navigator.clipboard.writeText(currentCode)
-    .then(() => alert("کد سفارش کپی شد."))
-    .catch(() => alert("کد شما: " + currentCode));
+    if(navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(currentCode)
+        .then(() => alert("کد سفارش کپی شد."))
+        .catch(() => alert("کد شما: " + currentCode));
+    } else {
+        alert("کد سفارش شما: " + currentCode);
+    }
 }
 
 </script>
